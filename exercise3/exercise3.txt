@@ -1,0 +1,36 @@
+// Exercise 3: Repetition Structures
+// Calculate a class average and count scores of 90 or higher.
+
+START
+    DISPLAY "Enter the number of students:"
+    INPUT numberOfStudents
+
+    WHILE numberOfStudents <= 0
+        DISPLAY "Enter a number greater than 0:"
+        INPUT numberOfStudents
+    END WHILE
+
+    totalScore = 0
+    highScoreCount = 0
+
+    FOR studentNumber = 1 TO numberOfStudents
+        DISPLAY "Enter the score for student " + studentNumber + ":"
+        INPUT score
+
+        WHILE score < 0 OR score > 100
+            DISPLAY "Score must be from 0 to 100. Enter again:"
+            INPUT score
+        END WHILE
+
+        totalScore = totalScore + score
+
+        IF score >= 90 THEN
+            highScoreCount = highScoreCount + 1
+        END IF
+    END FOR
+
+    averageScore = totalScore / numberOfStudents
+
+    DISPLAY "Class average: " + FORMAT(averageScore, 2)
+    DISPLAY "Number of students scoring 90 or above: " + highScoreCount
+END
