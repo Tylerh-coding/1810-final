@@ -1,0 +1,25 @@
+// Exercise 2: Decision Structures and Boolean Logic
+// A student needs a GPA of at least 3.5 and either SAT >= 1200 or ACT >= 25.
+
+START
+    DISPLAY "Enter GPA:"
+    INPUT gpa
+
+    DISPLAY "Enter SAT score (enter 0 if not taken):"
+    INPUT satScore
+
+    DISPLAY "Enter ACT score (enter 0 if not taken):"
+    INPUT actScore
+
+    IF gpa >= 3.5 AND (satScore >= 1200 OR actScore >= 25) THEN
+        DISPLAY "GPA: " + gpa
+        DISPLAY "SAT score: " + satScore
+        DISPLAY "ACT score: " + actScore
+        DISPLAY "The student qualifies for the scholarship."
+    ELSE
+        DISPLAY "GPA: " + gpa
+        DISPLAY "SAT score: " + satScore
+        DISPLAY "ACT score: " + actScore
+        DISPLAY "The student does not qualify for the scholarship."
+    END IF
+END
