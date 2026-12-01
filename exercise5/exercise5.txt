@@ -1,0 +1,15 @@
+// Exercise 5: Input Validation
+// Accept only an even integer from 1000 through 9999.
+
+START
+    DISPLAY "Enter a course number (1000-9999, even):"
+    INPUT courseNumber
+
+    WHILE courseNumber < 1000 OR courseNumber > 9999 OR
+          courseNumber MOD 2 <> 0 OR courseNumber is not an integer
+        DISPLAY "Invalid course number. Enter an even integer from 1000 to 9999:"
+        INPUT courseNumber
+    END WHILE
+
+    DISPLAY "Course number " + courseNumber + " is valid."
+END
