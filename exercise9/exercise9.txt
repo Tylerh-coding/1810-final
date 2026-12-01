@@ -1,0 +1,53 @@
+// Exercise 9: Object-Oriented Programming
+
+CLASS InventoryItem
+    PRIVATE itemName AS STRING
+    PRIVATE quantity AS INTEGER
+    PRIVATE price AS REAL
+
+    CONSTRUCTOR InventoryItem(name, itemQuantity, itemPrice)
+        itemName = name
+        quantity = itemQuantity
+        price = itemPrice
+    END CONSTRUCTOR
+
+    METHOD getItemName() RETURNS STRING
+        RETURN itemName
+    END METHOD
+
+    METHOD getQuantity() RETURNS INTEGER
+        RETURN quantity
+    END METHOD
+
+    METHOD getPrice() RETURNS REAL
+        RETURN price
+    END METHOD
+
+    METHOD setQuantity(newQuantity)
+        quantity = newQuantity
+    END METHOD
+
+    METHOD calculateValue() RETURNS REAL
+        RETURN quantity * price
+    END METHOD
+
+    METHOD displayItem()
+        DISPLAY "Item: " + itemName
+        DISPLAY "Quantity: " + quantity
+        DISPLAY "Price: $" + FORMAT(price, 2)
+        DISPLAY "Total value: $" + FORMAT(calculateValue(), 2)
+    END METHOD
+END CLASS
+
+MODULE Main
+    item1 = NEW InventoryItem("Keyboard", 5, 24.99)
+    item2 = NEW InventoryItem("Mouse", 8, 14.50)
+
+    item1.displayItem()
+    item2.displayItem()
+
+    item1.setQuantity(10)
+
+    DISPLAY "Updated first item:"
+    item1.displayItem()
+END MODULE
