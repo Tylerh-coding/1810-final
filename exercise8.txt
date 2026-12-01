@@ -1,0 +1,41 @@
+// Exercise 8: Text Processing
+// Count characters (excluding spaces), count words, and test palindrome.
+// Punctuation and capitalization are ignored only for the palindrome test.
+
+START
+    DISPLAY "Enter a sentence or phrase:"
+    INPUT phrase
+
+    characterCount = 0
+    FOR each character IN phrase
+        IF character <> " " THEN
+            characterCount = characterCount + 1
+        END IF
+    END FOR
+
+    trimmedPhrase = TRIM(phrase)
+    IF trimmedPhrase = "" THEN
+        wordCount = 0
+    ELSE
+        wordCount = COUNT_WORDS_SEPARATED_BY_WHITESPACE(trimmedPhrase)
+    END IF
+
+    normalizedPhrase = ""
+    FOR each character IN phrase
+        IF IS_LETTER_OR_DIGIT(character) THEN
+            normalizedPhrase = normalizedPhrase + TO_LOWERCASE(character)
+        END IF
+    END FOR
+
+    reversedPhrase = REVERSE(normalizedPhrase)
+
+    IF normalizedPhrase = reversedPhrase THEN
+        palindromeResult = "Yes"
+    ELSE
+        palindromeResult = "No"
+    END IF
+
+    DISPLAY "Characters excluding spaces: " + characterCount
+    DISPLAY "Words: " + wordCount
+    DISPLAY "Is a palindrome? " + palindromeResult
+END

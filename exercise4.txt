@@ -1,0 +1,39 @@
+// Exercise 4: Modules and Functions
+// Calculate a fixed-rate monthly loan payment.
+
+MODULE Main
+    loanAmount, annualRate, numberOfYears = GetLoanInformation()
+    monthlyPayment = CalculateMonthlyPayment(loanAmount, annualRate, numberOfYears)
+    DisplayMonthlyPayment(monthlyPayment)
+END MODULE
+
+MODULE GetLoanInformation RETURNS loanAmount, annualRate, numberOfYears
+    DISPLAY "Enter the loan amount:"
+    INPUT loanAmount
+
+    DISPLAY "Enter the annual interest rate as a percent:"
+    INPUT annualRate
+
+    DISPLAY "Enter the loan term in years:"
+    INPUT numberOfYears
+
+    RETURN loanAmount, annualRate, numberOfYears
+END MODULE
+
+FUNCTION CalculateMonthlyPayment(loanAmount, annualRate, numberOfYears) RETURNS payment
+    monthlyRate = (annualRate / 100) / 12
+    numberOfPayments = numberOfYears * 12
+
+    IF monthlyRate = 0 THEN
+        payment = loanAmount / numberOfPayments
+    ELSE
+        payment = loanAmount * monthlyRate /
+                  (1 - (1 + monthlyRate) ^ (-numberOfPayments))
+    END IF
+
+    RETURN payment
+END FUNCTION
+
+MODULE DisplayMonthlyPayment(payment)
+    DISPLAY "Monthly payment: $" + FORMAT(payment, 2)
+END MODULE
